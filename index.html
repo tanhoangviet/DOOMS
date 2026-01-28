@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <script src="https://js-dos.com/6.22/current/js-dos.js"></script>
+    <style>
+        html, body, #game-container, canvas { width: 100%; height: 100%; margin: 0; padding: 0; overflow: hidden; background: #000; }
+    </style>
+</head>
+<body>
+    <div id="game-container"></div>
+    <script>
+        Dos(document.getElementById("game-container"), {
+            wdosboxUrl: "https://js-dos.com/6.22/current/wdosbox.js",
+            cycle: 1000,
+            autolock: false,
+        }).ready((fs, main) => {
+            fs.extract("https://js-dos.com/6.22/current/test/doom.zip").then(() => {
+                main(["-c", "doom.exe"]);
+            });
+        });
+    </script>
+</body>
+</html>
